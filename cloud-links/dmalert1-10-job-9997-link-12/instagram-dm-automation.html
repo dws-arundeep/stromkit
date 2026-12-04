@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en" class="text-center">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>DMAlert | Instagram DM automation</title>
+    <meta name="description" content="Instagram DM automation">
+    <meta name="theme-color" content="#0d296b">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://dmalert.com/favicon.svg">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <meta property="og:title" content="DMAlert | Instagram DM automation">
+    <meta property="og:description" content="Instagram DM automation">
+    <meta property="og:image" content="https://drive.google.com/uc?export=view&id=1MvMNFcpPXXV4qh2fcbbU2lsvALzrNgfK">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="https://drive.google.com/uc?export=view&id=1MvMNFcpPXXV4qh2fcbbU2lsvALzrNgfK">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    
+    
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+
+    <style>
+    /* Ensure visually-hidden works even if Bootstrap CSS fails to load */
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    :root {
+        --brand:#0d296b;
+        --brand-600:#0b235b;
+        --ink:#0f172a;
+        --surface:#f7f9fc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        margin-top: 0;
+        font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        background-color: #0e0e0e;
+        color: var(--ink);
+    }
+
+    .hero-title, h1, h2, h3 {
+        font-family: "Playfair Display", serif;
+        letter-spacing: .2px;
+    }
+    .hero-title { font-size: clamp(2.6rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+
+    a.inline-link { text-decoration: underline; text-underline-offset: 3px; }
+
+    #mainHeader {
+        position: fixed; top: 0; right: 0; left: 0; z-index: 2000;
+        background: rgba(13,41,107,0);
+        transition: background-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease, border-color .3s ease;
+        border-bottom: 1px solid transparent;
+    }
+    #mainHeader.scrolled {
+        background: rgba(13,41,107,.65);
+        box-shadow: 0 6px 18px rgba(0,0,0,.25);
+        backdrop-filter: saturate(140%) blur(10px);
+        border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+
+    .hero-section { padding-top: 100px; position: relative; color: #fff; overflow: hidden; min-height: 400px; }
+    .hero-section::before {
+        content:""; position:absolute; inset:0;
+        background: radial-gradient(1200px 600px at 60% 20%, rgba(255,255,255,.07), transparent 60%),
+                   linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,.52));
+        pointer-events:none;
+    }
+    .hero-title { font-weight: 700; margin-bottom: .5rem; text-shadow: 0 2px 18px rgba(0,0,0,.28); }
+
+    .accent { position: relative; display: inline-block; padding-bottom: .25rem; }
+    .accent::after {
+        content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -12px;
+        width: 72px; height: 2px; border-radius: 999px;
+        background: linear-gradient(90deg, rgba(255,255,255,.0) 0%, #ffffff 50%, rgba(255,255,255,.0) 100%);
+        opacity: .95;
+    }
+    .accent-dark::after {
+        background: linear-gradient(90deg, rgba(13,41,107,0) 0%, var(--brand) 50%, rgba(13,41,107,0) 100%);
+    }
+
+    .section-wrap { padding: 2rem; position:relative; }
+    .section-inner { max-width: 70ch; margin: 0 auto; text-align: left; }
+    .prose p {
+        font-size: 1.05rem; line-height: 1.9; letter-spacing: .01em; margin-bottom: 1.15rem;
+        color: #0f0f10; text-align: justify;
+    }
+    .section-wrap:not(:first-child)::before {
+        content:""; position:absolute; top:-1.5rem; left:0; right:0; height:1px;
+        background: linear-gradient(90deg, transparent, rgba(13,41,107,.12), transparent);
+    }
+
+    .figure { border-radius: 1rem; overflow: hidden; box-shadow: 0 8px 22px rgba(0,0,0,.15); }
+    .figure img { display: block; width: 100%; height: auto; transition: transform .28s ease; }
+    .figure:hover img { transform: scale(1.015); }
+
+    .btn-ghost {
+        display: inline-flex; align-items: center; gap: .6rem;
+        padding: .68rem 1.15rem; border: 1px solid rgba(255,255,255,.85); color: #fff;
+        background: rgba(255,255,255,.085); border-radius: 999px;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 10px 28px rgba(0,0,0,.25); text-decoration: none; font-weight: 600; letter-spacing: .02em;
+        transition: transform .15s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.15); border-color: #ffffff; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(0,0,0,.32); }
+    .btn-ghost i { transition: transform .18s ease; }
+    .btn-ghost:hover i { transform: translateX(4px); }
+    .btn-ghost:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+    .btn-ghost:active { transform: translateY(0); }
+
+    #mainHeader a { color:#fff; text-decoration:none; }
+
+    .header-icon {
+        display:inline-flex; align-items:center; justify-content:center;
+        width:40px; height:40px; border-radius:999px; margin-left:.5rem;
+        color:#fff; text-decoration:none; outline-offset:2px;
+    }
+    .header-icon i { font-size:1.5rem; line-height:1; }
+    .header-icon:focus-visible { outline:2px solid #fff; }
+    @media (hover:hover){ .header-icon:hover{ background: rgba(255,255,255,.12); } }
+
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .footer-link { text-decoration: none; }
+    .footer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    footer { position: relative; background: #0c0c0c; }
+    footer::before {
+        content:""; position:absolute; top:0; left:0; right:0; height:2px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); opacity:.6;
+    }
+
+    a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    #services { scroll-margin-top: 110px; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal, .figure img, .btn-ghost, .accent::after { transition: none; animation: none; }
+        html { scroll-behavior: auto; }
+    }
+
+    #backToTop { position: fixed; right: 16px; bottom: 16px; z-index: 1040; display: none; }
+    </style>
+</head>
+<body class="bg-dark text-dark">
+
+    <header id="mainHeader" class="text-white py-3 d-flex align-items-center">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 class="text-start mb-0">
+                <a href="#" class="text-white text-decoration-none" aria-label="Instagram DM automation home">Instagram DM automation</a>
+            </h1>
+            <div><a href="https://x.com/dmalerthq" class="header-icon" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="bi bi-twitter" aria-hidden="true"></i><span class="visually-hidden">Twitter</span></a></div>
+        </div>
+    </header>
+
+    <section class="hero-section"
+             style="background-image: url('https://drive.google.com/uc?export=view&id=1MvMNFcpPXXV4qh2fcbbU2lsvALzrNgfK'); background-size: cover; background-position: center; height: 100vh; position: relative;">
+      <div class="container hero-content"
+           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; color: white;">
+        <div class="d-flex flex-column align-items-center text-center">
+          <h2 class="hero-title accent mb-3">DMAlert</h2>
+          <a href="#services" class="btn-ghost" role="button" aria-label="Read more about services">
+            Read More <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main style="background-color: #ffffff;">
+        <div class="container py-5" style="margin-top:0;">
+            <div id="services" class="row justify-content-center mb-5">
+                <div class="col-lg-10 col-xl-8">
+                    <div class="section-wrap reveal">
+                        <h2 class="mb-4 text-center text-capitalize" style="font-weight: 700; color:var(--brand);">
+                            <span class="accent accent-dark">Automated Instagram Inbox Playbooks</span>
+                        </h2>
+                        <div class="section-inner prose">
+                            <p>A strong inbox workflow gives incoming messages a clear path from first contact to resolution. <a href="https://s3.us-east-005.dream.io/dmalert1/instagram-dm-automation.html" class="inline-link">Instagram DM automation</a> can sort conversations by intent, while Instagram DM automation helps distinguish routine requests from cases that need human attention. Set practical rules for handoffs so staff can step in when a request involves nuance, sensitive information, or a frustrated customer. This balance preserves speed while keeping accountability visible.</p>
+                            <p>Before launch, map the moments that tend to create confusion, such as unclear product details, delivery questions, or requests for a status update. Instagram DM automation works best when prompts are brief, context-aware, and limited to information needed for the next action. Use approved response blocks as starting points, then allow agents to adjust wording when the situation calls for a personal answer. Pair Instagram DM automation with a clear escalation threshold so unusual requests reach the right person without delay.</p>
+                            <p>Good maintenance is less about adding more automation than improving the path people already follow. Teams can monitor response times, completion rates, handoff volume, and recurring unanswered topics in one review cycle. Test changes with a small segment, document what changed, and protect personal data through appropriate access controls and retention practices. When the workflow is measured and refined over time, Instagram DM automation can support a dependable customer experience without making the channel feel rigid.</p>
+                            <figure class="figure mt-4">
+                                <img src="https://drive.google.com/uc?export=view&id=1kD7HVXAFrl_pxbrRNyFxhXRl5BUfhYgV" loading="lazy" decoding="async" alt="Instagram DM automation image">
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10 col-xl-8">
+                    <div class="section-wrap reveal">
+                        <h2 class="mb-4 text-center text-capitalize" style="font-weight: 700; color: var(--brand);">
+                            <span class="accent accent-dark">Give Inquiries Clear Next Steps</span>
+                        </h2>
+                        <div class="section-inner prose">
+                            <p>When a prospective customer sends a message, the opening reply should reduce uncertainty without promising an outcome the team cannot guarantee. Instagram DM automation can acknowledge the request, identify the relevant service area, and collect only the details needed for an initial review. Used separately, Instagram DM automation can present a concise choice of topics so the recipient does not have to compose a lengthy explanation. Keep those prompts easy to scan, avoid technical labels, and state any eligibility limits or expected reply window in ordinary language. This makes the exchange easier to understand before more time or personal information is requested.</p>
+                            <div class="row align-items-center mb-4">
+                                <div class="col-md-6">
+                                    <p>People often return to a conversation after comparing options, changing a detail, or finding new information. With Instagram DM automation, a service can preserve earlier context and invite the person to correct it rather than starting from zero. Instagram DM automation can also deliver a confirmation that records the selected service, submitted details, and any reference number, provided the message makes it easy to amend an error. Ask for consent before storing optional data, make privacy notices easy to find, and use a plain fallback when the system cannot interpret a reply. These safeguards protect trust while keeping the exchange efficient.</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="ratio ratio-16x9 mx-auto" style="border-radius: 1rem; overflow: hidden; box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);">
+                                        <iframe src="https://www.youtube.com/embed/omFXaTJeAvo?si=RNtIqYmgpFTJPbc3" loading="lazy" title="Instagram DM automation video" frameborder="0" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                            <p>Quality checks should examine whether the exchange actually helps people complete their purpose. Instagram DM automation can be evaluated through reply accuracy, completion rates, correction requests, and the number of repeated messages sent by the same person. Review a sample of conversations at regular intervals, compare results across languages and devices, and note where wording causes hesitation. A simple record of changes to prompts, permissions, and retention settings makes it easier to explain why the experience changed and whether the change improved it. Regular review keeps automation useful without allowing convenience to outweigh accuracy or respect for personal information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10 col-xl-8">
+                    <div class="section-wrap reveal">
+                        <h2 class="mb-4 text-center text-capitalize" style="font-weight: 700; color:var(--brand);">
+                            <span class="accent accent-dark">Build Commerce Flows Around Questions</span>
+                        </h2>
+                        <div class="section-inner prose">
+                            <p>Effective direct-message commerce depends on a well-designed exchange, not simply on adding a bot to an inbox. Instagram DM automation can guide visitors toward product information, availability checks, or account actions through short, purposeful prompts. The experience should make each step understandable on a small screen, preserve context when someone returns later, and offer a visible way to continue outside the chat. Thoughtful use of Instagram DM automation also gives teams a practical channel for presenting relevant content without turning every interaction into a sales pitch.</p>
+                            <p>Good performance depends on measurement that reflects customer progress rather than message volume alone. With Instagram DM automation, teams can compare completion rates, drop-off points, response times, and repeat visits across different conversation paths. Privacy safeguards should be built into the design, including clear notice when data is stored, limited retention, and controls for deleting or correcting information. Connecting Instagram DM automation with analytics and commerce systems can reveal where content, pricing, or checkout steps create unnecessary friction.</p>
+                            <p>Continuous improvement is strongest when changes are tested in small increments and judged against a defined customer experience standard. A team may refine wording, timing, media, or navigation after reviewing patterns, but it should keep a stable version for comparison and document what changed. Instagram DM automation becomes more valuable when it supports that disciplined cycle, helping organizations turn everyday conversations into clearer journeys, stronger service design, and more informed commercial decisions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-8 reveal">
+                  <h2 class="mb-4 text-center text-capitalize" style="font-weight: 700; color:var(--brand);">
+                  <span class="accent accent-dark">
+                  <i class="bi bi-geo-alt" style="margin-right:.5rem;"></i>DMAlert</span>
+                  </h2>
+
+                    <div class="mb-4 ratio ratio-16x9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3026.633710937155!2d77.0828839!3d28.5107055!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d195c4d9d2699%3A0x709c5b4077cd75b4!2s174%2C%20Udyog%20Vihar%20Phase%201%2C%20Udyog%20Vihar%2C%20Sector%2020%2C%20Gurugram%2C%20Haryana%20122016%2C%20India!5e1!3m2!1sen!2ses!4v1795604534907!5m2!1sen!2ses" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                    <p class="fw-bold" style="color: #000000;">DMAlert</p>
+                    <p style="color: #000000;">Plot No. 174, Udyog Vihar Phase-I, Gurugram, Haryana 122016, India</p>
+                    <p style="color: #000000;"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-white bg-dark mt-5">
+        <div class="container py-4 py-lg-5">
+            <div class="row justify-content-center">
+                <div class="col-sm-4 col-md-3 text-center text-lg-start d-flex flex-column mb-4 mb-md-0 reveal">  <h3 class="fs-6 text-white section-title-sm">DMAlert</h3>  <ul class="list-unstyled">    <li><a class="link-light footer-link" href="Instagram-DM-automation.html" rel="noopener">Company Website</a></li>    <li><a class="link-light footer-link" href="https://dmalert.com" rel="noopener">https://dmalert.com</a></li>    <li><a class="link-light footer-link" href="" rel="noopener"></a></li>  </ul></div><div class="col-sm-4 col-md-3 text-center text-lg-start d-flex flex-column mb-4 mb-md-0 reveal">  <h3 class="fs-6 text-white section-title-sm">Useful Links</h3>  <ul class="list-unstyled">    <li><a class="link-light footer-link" href="" rel="noopener">Automated Instagram Inbox Playbooks</a></li>    <li><a class="link-light footer-link" href="https://dmalert.com" rel="noopener">Give Inquiries Clear Next Steps</a></li>    <li><a class="link-light footer-link" href="https://maps.app.goo.gl/VQo7UAW8LJt84nrD6" rel="noopener">Build Commerce Flows Around Questions</a></li>  </ul></div><div class="col-sm-4 col-md-3 text-center text-lg-start d-flex flex-column mb-4 mb-md-0 reveal">  <h3 class="fs-6 text-white section-title-sm">Follow us on Social Media</h3>  <ul class="list-unstyled">    <li><a class="link-light footer-link" href="https://x.com/dmalerthq" rel="noopener">Twitter</a></li>    <li><a class="link-light footer-link" href="https://www.pinterest.com/dmalerthq/" rel="noopener">Pinterest</a></li>    <li><a class="link-light footer-link" href="" rel="noopener"></a></li>  </ul></div>
+            </div>
+            <div class="mt-4">
+                
+<section class="safe-news-wall" aria-label="Joge Wala, Haryana, India Weather Forecast - AccuWeather">
+  <style>
+    .safe-news-wall { background:#f4f4f6; color:#333; padding:18px 12px 24px; border-radius:2px; }
+    .safe-news-wall h2 { margin:0 0 16px; color:#111; text-align:center; font-family:Arial, sans-serif; font-size:28px; line-height:1.2; font-weight:400; }
+    .safe-news-grid { column-count:4; column-gap:14px; }
+    .safe-news-card { display:inline-block; width:100%; break-inside:avoid; margin:0 0 14px; padding:18px; background:#fff; border:1px solid #ddd; border-radius:4px; color:#333; text-align:left; text-decoration:none; box-sizing:border-box; }
+    .safe-news-card:hover { color:#333; text-decoration:none; box-shadow:0 4px 16px rgba(66,66,66,.16); }
+    .safe-news-card h3 { margin:0 0 14px; color:#333; font-family:Arial, sans-serif; font-size:24px; line-height:1.25; font-weight:700; letter-spacing:0; }
+    .safe-news-card img { display:block; width:100%; height:auto; margin:0 0 14px; object-fit:cover; }
+    .safe-news-card p { margin:0 0 16px; color:#444; font-family:Arial, sans-serif; font-size:18px; line-height:1.55; }
+    .safe-news-meta { color:#8396a8; font-family:Arial, sans-serif; font-size:15px; line-height:1.4; }
+    @media (max-width: 1100px) { .safe-news-grid { column-count:3; } }
+    @media (max-width: 800px) { .safe-news-grid { column-count:2; } }
+    @media (max-width: 560px) { .safe-news-grid { column-count:1; } .safe-news-wall h2 { font-size:24px; } .safe-news-card h3 { font-size:21px; } }
+  </style>
+  <h2>Joge Wala, Haryana, India Weather Forecast - AccuWeather</h2>
+  <div class="safe-news-grid">
+    <a class="safe-news-card" href="https://www.tribuneindia.com/news/news-legal/hc-issues-notice-on-plea-for-release-of-covid-era-frozen-da-arrears-centre-haryana-seek-time-to-reply/" target="_blank" rel="noopener noreferrer"><h3>HC issues notice on plea for release of Covid-era frozen DA arrears; Centre, Haryana seek time to reply</h3><img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTNmZTAzNTEwLWVmMjYtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=" alt="" loading="lazy" referrerpolicy="no-referrer"><p>The Punjab and Haryana High Court has issued notice of motion on a petition seeking release of Dearness Allowance (DA) arrears frozen during the COVID-19 pandemic. among other things, it was contended that the DA “cannot be frozen for all times to come since there is no valid or sustainable reason”.</p><div class="safe-news-meta">tribuneindia.com - 5h</div></a><a class="safe-news-card" href="https://www.thehawk.in/news/states-and-uts/haryana/haryana-cm-solicits-investments-from-german-companies" target="_blank" rel="noopener noreferrer"><h3>Haryana CM solicits investments from German companies</h3><img src="https://www.thehawk.in/hk-api/og?u=https%3A%2F%2Fmedia.thehawk.in%2F48d84da3-85de-48ae-be42-9f6fc9ad9572%2Fharyana-cm-solicits-investments-from-german-companies-ffbf2f0a-f373-4cfc-a80a-3e1e357a2190.webp&amp;r=16x9" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Haryana CM Nayab Singh Saini holds a German roadshow, inviting industrialists to invest in Haryana&#x27;s manufacturing, technology and skilled workforce.</p><div class="safe-news-meta">thehawk.in - 6h</div></a><a class="safe-news-card" href="https://www.tribuneindia.com/news/business/a-new-era-of-volleyball-begins-in-haryana-haryana-pro-volleyball-league-officially-announced/" target="_blank" rel="noopener noreferrer"><h3>A New Era of Volleyball Begins in Haryana: Haryana Pro Volleyball League Officially Announced</h3><img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU5YmJhM2UwLWVmMWItMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Gurugram (Haryana) [India], December 3: Under the leadership of Shri Karan Singh Chautala, President of the Haryana Volleyball Association, the state’s first men’s franchise-based professional volleyball league will feature six franchise teams.</p><div class="safe-news-meta">tribuneindia.com - 6h</div></a><a class="safe-news-card" href="https://www.chinimandi.com/haryana-saraswati-sugar-mill-resumes-crushing-after-18-day-protest-ends-on-assurance-of-december-7-talks/" target="_blank" rel="noopener noreferrer"><h3>Haryana: Saraswati Sugar Mill resumes crushing after 18-day protest ends on assurance of December 7 talks</h3><img src="https://www.chinimandi.com/wp-content/uploads/2019/09/ce4da67d-tamil-nadu-half-of-private-sugar-mills-may-not-commence-operations-in-upcoming-season-chinimandi.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Sugarcane crushing resumed at Saraswati Sugar Mills (SSM) in Yamunanagar on Thursday morning after farmers called off their 18-day protest following an</p><div class="safe-news-meta">chinimandi.com - 11h</div></a><a class="safe-news-card" href="https://www.newindianexpress.com/india/2026/Dec/03/turned-a-blind-eye-sc-slams-haryana-govt-over-dlfs-the-primus-project-orders-audit" target="_blank" rel="noopener noreferrer"><h3>&#x27;Turned a blind eye&#x27;: SC slams Haryana govt over DLF&#x27;s The Primus project, orders audit</h3><img src="https://cf-images.assettype.com/newindianexpress%2F2026-11-26%2Fvqocid4u%2FANI_20260217110633.jpg?rect=0%2C7%2C1600%2C840&amp;w=1200&amp;ar=40%3A21&amp;auto=format%2Ccompress&amp;ogImage=true&amp;mode=crop&amp;enlarge=true&amp;overlay=false&amp;overlay_position=bottom&amp;overlay_width=100" alt="" loading="lazy" referrerpolicy="no-referrer"><p>NEW DELHI: The Supreme Court on Tuesday came down heavily on Haryana’s regulatory machinery, accusing it of “turning a blind eye” while homebuyers of DLF’s The</p><div class="safe-news-meta">newindianexpress.com - 11h</div></a><a class="safe-news-card" href="https://www.indianewscalling.com/news/193497-news-received-from-haryana-state-under-the-leadership-of-cmshnayab-singh-saini-and-other-news.aspx" target="_blank" rel="noopener noreferrer"><h3>NEWS RECEIVED FROM HARYANA STATE UNDER THE LEADERSHIP OF C.M.SH.NAYAB SINGH SAINI AND OTHER NEWS</h3><img src="https://www.indianewscalling.com/images/article/article193497.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>NEWS RECEIVED FROM HARYANA STATE UNDER THE LEADERSHIP OF C.M.SH.NAYAB SINGH SAINI AND OTHER NEWS</p><div class="safe-news-meta">indianewscalling.com - 14h</div></a><a class="safe-news-card" href="https://www.etvbharat.com/en/bharat/pollution-grips-north-central-india-delhi-aqi-at-307-several-towns-in-haryana-uttar-pradesh-rajasthan-cross-300-enn26120301259" target="_blank" rel="noopener noreferrer"><h3>Pollution Grips North And Central India: Delhi&#x27;s AQI At 307, Several Towns In Haryana, UP And Rajasthan Cross 300</h3><img src="https://imgs.etvbharat.com/etvbharat/prod-images/03-12-2026/1200-675-28253639-403-28253639-1796271644743.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Among Delhi&#x27;s monitoring stations, Sirifort recorded the highest AQI at 394, followed by Delhi Technological University at 385 and Pusa at 369, reports Ankita Kumari.</p><div class="safe-news-meta">etvbharat.com - 15h</div></a><a class="safe-news-card" href="https://timesofindia.indiatimes.com/city/gurgaon/haryana-man-buys-train-ticket-before-falling-under-train-insurer-rejects-rs-50-lakh-accident-claim-calls-death-suicide-consumer-commission-finds-no-evidence-of-intentional-act-orders-full-rs-50-lakh-payout-to-widow-with-rs-20000-compensation-and-costs/articleshow/136399384.cms" target="_blank" rel="noopener noreferrer"><h3>Haryana man buys train ticket before falling under train; insurer rejects Rs 50 lakh accident claim, calls death suicide; consumer commission finds no evidence of intentional act, orders full Rs 50 lakh payout to widow with Rs 20,000 compensation and costs</h3><img src="https://static.toiimg.com/thumb/msid-136400655,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>A man&#x27;s purchase of a railway ticket before he died after falling under a train has proved crucial in a dispute over a Rs 50 lakh accident insurance claim, with a Haryana consumer commission ruling in favour of his widow. The insurance company had refused to settle the claim, arguing that the death was a result of self-inflicted injuries rather than an accident.</p><div class="safe-news-meta">timesofindia.indiatimes.com - 15h</div></a><a class="safe-news-card" href="https://www.uniindia.com/north-india/imd-predicts-rain-in-punjab-haryana-and-chandigarh-snowfall-in-jampk/264812" target="_blank" rel="noopener noreferrer"><h3>IMD predicts rain in Punjab, Haryana and Chandigarh, snowfall in J&amp;K</h3><img src="https://www.uniindia.com/api/v1/news/featured-media/by-path?path=images%2Foriginal%2F33565_1796275082.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Panchkula, Dec 3 (UNI) The India Meteorological Department (IMD) on Thursday forecast rainfall in pa</p><div class="safe-news-meta">uniindia.com - 15h</div></a><a class="safe-news-card" href="https://www.hindustantimes.com/india-news/sc-summons-haryana-chief-secretary-dgp-over-selective-action-in-delhi-executive-murder-probe-101796269257459.html" target="_blank" rel="noopener noreferrer"><h3>SC summons Haryana chief secretary, DGP over &#x27;selective action&#x27; in Delhi executive murder probe</h3><img src="https://www.hindustantimes.com/ht-img/img/2026/12/03/1600x900/logo/PTI08-13-2026-000567B-0_1787988776285_1796269636824_1Gng_6add9f9e-7d50-4e2e-99d0-756160d1c2d5_ZzWC.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>The court took note of the lapses in probe and directed strict action to be taken in the matter against all concerned “without any discrimination”. | India News</p><div class="safe-news-meta">hindustantimes.com - 16h</div></a><a class="safe-news-card" href="https://udaipurkiran.com/weather-update-december-3-dense-fog-alert-in-delhi-punjab-and-haryana-heavy-rain-warning-in-south-india/" target="_blank" rel="noopener noreferrer"><h3>Weather Update December 3: Dense Fog Alert in Delhi, Punjab and Haryana; Heavy Rain Warning in South India</h3><img src="https://udaipurkiran.com/wp-content/uploads/2026/11/Weather-Update.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><p>NEW DELHI, December 3: Cold weather and fog are gradually increasing across several parts of the country with the beginning of December. The India Meteorological Department (IMD) has issued a dense fog warning for parts of Delhi, Haryana, Chandigarh and Punjab on December 3. Meanwhile, weather is expected to remain mostly clear in Bihar and</p><div class="safe-news-meta">udaipurkiran.com - 17h</div></a><a class="safe-news-card" href="https://udaipurkiran.com/haryana-weather-update-cloud-cover-brings-drop-in-temperature-karnal-records-8-8c/" target="_blank" rel="noopener noreferrer"><h3>Haryana Weather Update: Cloud Cover Brings Drop in Temperature, Karnal Records 8.8°C</h3><img src="https://udaipurkiran.com/wp-content/uploads/2026/10/Haryana-Weather.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><p>CHANDIGARH, December 3: Weather conditions have changed in Haryana. Clouds started covering most parts of the state from Wednesday evening. Due to cloudy conditions, the impact of sunshine reduced and daytime temperatures also witnessed a fall. According to the Meteorological Department, the average maximum temperature in the state dropped by 0.8 degrees Celsius. The average</p><div class="safe-news-meta">udaipurkiran.com - 17h</div></a><a class="safe-news-card" href="https://timesofindia.indiatimes.com/city/chandigarh/haryana-college-university-teachers-to-guide-school-students-on-career-choices/articleshow/136388160.cms" target="_blank" rel="noopener noreferrer"><h3>Haryana college, university teachers to guide school students on career choices</h3><img src="https://static.toiimg.com/thumb/msid-133358019,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Students of Classes 10 to 12 in Haryana government schools will soon receive career guidance from university and college teachers to help them make informed choices about subjects, higher education and future employment opportunities.</p><div class="safe-news-meta">timesofindia.indiatimes.com - 19h</div></a><a class="safe-news-card" href="https://indianexpress.com/article/cities/chandigarh/bijendra-majra-congress-leader-murder-jhajjar-haryana-10989042/" target="_blank" rel="noopener noreferrer"><h3>Haryana Congress leader shot dead in Jhajjar; nephew, a constable in Delhi, is prime suspect</h3><img src="https://images.indianexpress.com/2026/12/Bijender-Majra-_20261202192157.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Congress leader Bijendra Majra, 53, was shot dead during his morning walk at Badli Chowk in Haryana’s Jhajjar district on Wednesday, with police identifying his maternal nephew, a Delhi Police constable, as the prime suspect. According to police, Majra was sitting at a roadside tea stall around 5.15 am when the assailant arrived in a […]</p><div class="safe-news-meta">indianexpress.com - 23h</div></a><a class="safe-news-card" href="https://www.tribuneindia.com/news/haryana/mous-worth-rs-21773-crore-signed-during-haryana-cm-sainis-uk-visit/" target="_blank" rel="noopener noreferrer"><h3>MoUs worth Rs 21,773 crore signed during Haryana CM Sainis UK visit</h3><img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWZjZDEwNzAwLWVlOGUtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Memoranda of Understanding (MoUs) worth Rs 21,773 crore were signed with various companies during Chief Minister Nayab Singh Saini’s visit to the UK, according to a press release issued by the Haryana Government on Wednesday.</p><div class="safe-news-meta">tribuneindia.com - 23h</div></a><a class="safe-news-card" href="https://www.tribuneindia.com/news/haryana/delimitation-haste-denied-haryanas-dalits-obcs-their-due-share-says-bhupinder-hooda/" target="_blank" rel="noopener noreferrer"><h3>Delimitation haste denied Haryanas Dalits, OBCs their due share, says Bhupinder Hooda</h3><img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWM1ZGIxZWUwLWVlOGMtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Former Chief Minister Bhupinder Singh Hooda on Wednesday accused the BJP government of rushing the Delimitation Bill, alleging that the move had adversely affected Haryana, Scheduled Castes (SCs) and Other Backward Classes (OBCs).</p><div class="safe-news-meta">tribuneindia.com - 23h</div></a><a class="safe-news-card" href="https://www.tribuneindia.com/news/haryana/haryana-40-canopy-rule-may-leave-aravallis-exposed/" target="_blank" rel="noopener noreferrer"><h3>Haryana: 40% canopy rule may leave Aravallis exposed</h3><img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTQxZjdjMzUwLWVlOGEtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Haryana’s 40% canopy-cover criterion for identifying deemed forests could leave large stretches of the Aravallis in Gurugram and Faridabad outside legal protection, the Supreme Court-appointed High-Powered Committee (HPC) has warned.</p><div class="safe-news-meta">tribuneindia.com - 1d</div></a><a class="safe-news-card" href="https://www.tribuneindia.com/news/haryana/haryana-bjp-leaders-workers-celebrate-ls-nod-to-womens-quota-bill/" target="_blank" rel="noopener noreferrer"><h3>Haryana BJP leaders, workers celebrate LS nod to women quota Bill</h3><img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWVhMjEyNjQwLWVlODgtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="safe-news-meta">tribuneindia.com - 1d</div></a><a class="safe-news-card" href="https://education21.in/gedu-global-education-signs-mou-with-hepc-haryana-plans-%e2%82%b9800-crore-investment/" target="_blank" rel="noopener noreferrer"><h3>GEDU Global Education signs MoU with HEPC Haryana, plans ₹800 crore investment</h3><img src="https://education21.in/wp-content/uploads/2026/12/Haryana-Govt-MoU-X-GEDU_03.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>GEDU Global Education, a UK-based international education group, has signed a Memorandum of Understanding (MoU) with the Haryana Enterprises Promotion Centre (HEPC), Government of Haryana, outlining its plans for an initial investment of ₹800 crore in the state, with the potential to generate approximately 1,000 employment opportunities. The MoU was signed at Queen Elizabeth’s School, […]</p><div class="safe-news-meta">education21.in - 1d</div></a><a class="safe-news-card" href="https://newskarnataka.com/india/haryana-congress-leader-bijendra-majra-shot-dead/02122026/" target="_blank" rel="noopener noreferrer"><h3>Haryana Congress leader Bijendra Majra shot dead</h3><img src="https://blr1.digitaloceanspaces.com/newskarnataka.com/wp-content/uploads/2026/12/Bijendra-Majra.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Congress leader Bijendra Majra was shot dead at a tea shop in Badli, Haryana, during his morning walk on Wednesday.</p><div class="safe-news-meta">newskarnataka.com - 1d</div></a><a class="safe-news-card" href="https://bioengineer.org/pregnancy-outcome-classification-varies-across-reporting-systems-in-north-indian-district/" target="_blank" rel="noopener noreferrer"><h3>Pregnancy Outcome Classification Varies Across Reporting Systems in North Indian District</h3><img src="https://bioengineer.org/wp-content/uploads/2026/12/stackrss-featured-975.png" alt="" loading="lazy" referrerpolicy="no-referrer"><p>An explanatory sequential mixed-methods study in Palwal district, Haryana, found differing pregnancy outcome distributions across a community survey, frontline worker records, and routine facility reports, and identified vernacular terminology, gestational-age ambiguity, and</p><div class="safe-news-meta">bioengineer.org - 1d</div></a><a class="safe-news-card" href="https://www.thehansindia.com/news/national/ed-attaches-rs-821-crore-worth-properties-in-haryana-panchayat-funds-laundering-case-1147793" target="_blank" rel="noopener noreferrer"><h3>ED attaches Rs 8.21 crore worth properties in Haryana panchayat funds laundering case</h3><img src="https://assets.thehansindia.com/h-upload/2026/12/02/1730908-ed.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><p>The Enforcement Directorate (ED) attaches 24 immovable properties worth Rs 8.21 crore under PMLA in connection with the alleged diversion of Rs 24.27 crore in funds from Gram Panchayat Rozka Meo in...</p><div class="safe-news-meta">thehansindia.com - 1d</div></a><a class="safe-news-card" href="https://www.thehawk.in/news/states-and-uts/haryana/ed-attaches-rs-821-crore-worth-properties-in-haryana-panchayat-funds-laundering-case" target="_blank" rel="noopener noreferrer"><h3>ED attaches Rs 8.21 crore worth properties in Haryana panchayat funds laundering case</h3><img src="https://www.thehawk.in/hk-api/og?u=https%3A%2F%2Fmedia.thehawk.in%2F01af83c0-d618-4bf0-b2eb-2f08c10712cb%2Fed-attaches-rs-821-crore-worth-properties-in-haryana-panchayat-funds-69496ab6-f742-4f22-8ffb-987305701315.webp&amp;r=16x9" alt="" loading="lazy" referrerpolicy="no-referrer"><p>ED provisionally attaches 24 properties worth Rs 8.21 crore in Haryana&#x27;s Rozka Meo panchayat funds laundering case, linked to Rs 24.27 crore diversion.</p><div class="safe-news-meta">thehawk.in - 1d</div></a><a class="safe-news-card" href="https://www.tribuneindia.com/news/gurugram/haryana-aravallis-37-groundwater-samples-fail-nitrate-test/" target="_blank" rel="noopener noreferrer"><h3>Haryana Aravallis: 37% groundwater samples fail nitrate test</h3><img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTIxN2NhNDEwLWVlMzUtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=" alt="" loading="lazy" referrerpolicy="no-referrer"><p>Nitrate levels exceeded the permissible limit in 37 per cent of groundwater samples from Haryana in the Aravalli belt, according to data placed before the Supreme Court-appointed High-Powered Committee (HPC) on the Aravalli hills and ranges.</p><div class="safe-news-meta">tribuneindia.com - 1d</div></a>
+  </div>
+</section>
+
+            </div>
+        </div>
+    </footer>
+
+    <a id="backToTop" href="#top" class="btn btn-light rounded-pill shadow-sm px-3 py-2" aria-label="Back to top">↑ Top</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var header = document.getElementById("mainHeader");
+        var backToTop = document.getElementById("backToTop");
+        var reveals = document.querySelectorAll('.reveal');
+
+        window.addEventListener("scroll", function() {
+            var scrolled = window.scrollY > 50;
+            header.classList.toggle("scrolled", scrolled);
+            backToTop.style.display = window.scrollY > 600 ? "inline-flex" : "none";
+        });
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach(el => io.observe(el));
+        } else {
+            reveals.forEach(el => el.classList.add('visible'));
+        }
+    });
+    </script>
+
+</body>
+</html>
