@@ -1,3 +1,4 @@
-User-agent: *
+User-agent: AhrefsBot
 Allow: /
+
 Sitemap: https://sparrowspectrum-ftsmhc.stormkit.dev/cloud-links/dmalert1-6-job-9980-link-12/sitemap.xml
